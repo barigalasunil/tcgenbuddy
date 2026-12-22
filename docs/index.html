@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCGen-Buddy — AI test case generator with self-healing Playwright automation</title>
+<meta name="description" content="Turn requirements into positive, negative, boundary and API test cases in seconds. Local-first with Ollama and cloud fallback, with Playwright automation, self-healing scripts and Jira integration.">
+<meta name="theme-color" content="#070B1A">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://barigalasunil.github.io/testgen-ai/">
+
+<!-- Favicons -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<!-- Open Graph (Facebook, LinkedIn, Slack, WhatsApp, Discord, iMessage) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TCGen-Buddy">
+<meta property="og:title" content="TCGen-Buddy — Requirements in. Tested automation out.">
+<meta property="og:description" content="AI test case generation, Playwright automation and self-healing scripts. Local-first with Ollama, cloud fallback when you want it.">
+<meta property="og:url" content="https://barigalasunil.github.io/testgen-ai/">
+<meta property="og:image" content="https://barigalasunil.github.io/testgen-ai/assets/social-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="TCGen-Buddy logo with the tagline 'Requirements in. Tested automation out.' and a stack of generated test case cards.">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TCGen-Buddy — Requirements in. Tested automation out.">
+<meta name="twitter:description" content="AI test case generation, Playwright automation and self-healing scripts. Local-first with Ollama, cloud fallback when you want it.">
+<meta name="twitter:image" content="https://barigalasunil.github.io/testgen-ai/assets/social-preview.png">
+<meta name="twitter:image:alt" content="TCGen-Buddy logo with the tagline 'Requirements in. Tested automation out.'">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "TCGen-Buddy",
+  "description": "AI test case generation, Playwright automation, Jira integration and self-healing scripts. Local-first with Ollama, cloud fallback when you want it.",
+  "codeRepository": "https://github.com/barigalasunil/testgen-ai",
+  "programmingLanguage": "TypeScript",
+  "image": "https://barigalasunil.github.io/testgen-ai/assets/social-preview.png"
+}
+</script>
+
+<style>
+  :root {
+    --bg: #070B1A; --bg2: #0D1330; --card: rgba(255,255,255,.05); --line: rgba(160,175,255,.22);
+    --text: #F2F5FF; --muted: #AAB5DD; --violet: #8B5CF6; --blue: #3B82F6; --cyan: #22D3EE;
+    --grad: linear-gradient(90deg, #A78BFA, #60A5FA 55%, #22D3EE);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; color-scheme: dark; }
+  body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(900px 520px at 8% -8%, rgba(139,92,246,.36), transparent 60%),
+      radial-gradient(760px 520px at 100% 6%, rgba(34,211,238,.18), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+    color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  header.top img { height: 40px; display: block; }
+  nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 15px; margin-left: 22px; }
+  nav a:hover { color: #fff; }
+
+  .hero { padding: 64px 0 40px; text-align: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+          letter-spacing: .04em; color: #C9D3FF; background: var(--card); border: 1px solid var(--line); }
+  .pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+  h1 { margin-top: 22px; font-size: clamp(36px, 7vw, 68px); line-height: 1.05; letter-spacing: -.035em; font-weight: 800; }
+  h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { margin: 22px auto 0; max-width: 640px; color: var(--muted); font-size: clamp(17px, 2.4vw, 21px); }
+  .cta { margin-top: 34px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 700; font-size: 16px; text-decoration: none; }
+  .btn.primary { color: #fff; background: linear-gradient(135deg, var(--violet), var(--blue) 60%, var(--cyan)); box-shadow: 0 10px 30px -10px rgba(99,102,241,.8); }
+  .btn.ghost { background: var(--card); border: 1px solid var(--line); color: #E3E8FF; }
+  .btn:hover { transform: translateY(-1px); }
+
+  .shot { margin-top: 48px; border-radius: 18px; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); }
+  .shot img { display: block; width: 100%; height: auto; }
+
+  section { padding: 56px 0 8px; }
+  h2 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -.025em; line-height: 1.15; }
+  .sub { color: var(--muted); margin-top: 10px; max-width: 640px; }
+  .grid { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .card { padding: 22px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+  .card h3 { font-size: 18px; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: 15px; }
+  .tag { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .05em; vertical-align: middle;
+         color: #67E8F9; background: rgba(34,211,238,.12); border: 1px solid rgba(34,211,238,.4); }
+
+  pre { margin-top: 24px; padding: 20px 22px; border-radius: 14px; background: #050814; border: 1px solid var(--line); overflow-x: auto;
+        font: 14px/1.7 ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; color: #CFD8FF; }
+  pre .c { color: #6F7BAA; }
+
+  footer { margin-top: 64px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px;
+           display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: #C9D3FF; }
+  @media (max-width: 560px) { nav a:not(.gh) { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="assets/logo-dark.svg" alt="TCGen-Buddy">
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#quickstart">Quick start</a>
+      <a class="gh" href="https://github.com/barigalasunil/testgen-ai">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <span class="pill"><i></i>Local-first · Ollama or cloud</span>
+      <h1>Requirements in.<br><span>Tested automation out.</span></h1>
+      <p class="lead">Generate positive, negative, boundary and API test cases in seconds, turn them into Playwright scripts, and keep them green with self-healing. Run it all offline with Ollama.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/barigalasunil/testgen-ai">View on GitHub</a>
+        <a class="btn ghost" href="#quickstart">Run it locally</a>
+      </div>
+      <div class="shot"><img src="assets/social-preview.png" alt="TCGen-Buddy test case cards, including an auto-healed locator" width="1280" height="640"></div>
+    </div>
+
+    <section id="features">
+      <h2>Everything from requirement to report</h2>
+      <p class="sub">Use local Ollama to keep requirements and test cases on your machine, or let the orchestrator fall back to NVIDIA, OpenRouter, Groq or OpenCode.</p>
+      <div class="grid">
+        <div class="card"><h3>AI test case generation</h3><p>Functional, boundary, negative and API cases for web, mobile and API platforms, exported to Excel, CSV or JSON.</p></div>
+        <div class="card"><h3>Jira integration</h3><p>Pull a story into generation, link cases back to it, and create AI-written defects in one click.</p></div>
+        <div class="card"><h3>Playwright automation</h3><p>Generate scripts, then run Smoke, Sanity and Regression suites with live streaming output and Playwright and Allure reports.</p></div>
+        <div class="card"><h3>Self-healing scripts</h3><p>Failures are classified, DOM candidates collected, and locators, waits and assertions patched by heuristics and AI, then re-run with a healing report.</p></div>
+        <div class="card"><h3>Multi-provider AI</h3><p>Ollama first, with automatic provider and model fallback, per-provider timeouts and health checks.</p></div>
+        <div class="card"><h3>Memory Vault and traceability</h3><p>Link cases to Jira stories, score their quality, and reuse past stories, defects and healing events in later prompts.</p></div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2>Run it in five minutes</h2>
+      <p class="sub">You need Node.js 20+ and either Ollama or a cloud provider key.</p>
+<pre><span class="c"># 1. clone and install</span>
+git clone https://github.com/barigalasunil/testgen-ai.git
+cd testgen-ai
+npm install
+npm run playwright:install
+
+<span class="c"># 2. configure a provider (Ollama, NVIDIA, OpenRouter, Groq or OpenCode)</span>
+cp .env.local.example .env.local
+
+<span class="c"># 3. start TCGen-Buddy</span>
+npm run dev   <span class="c"># http://localhost:3000</span></pre>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 TCGen-Buddy</span>
+    <span><a href="https://github.com/barigalasunil/testgen-ai">Source</a> · <a href="https://github.com/barigalasunil/testgen-ai/issues">Issues</a></span>
+  </footer>
+</div>
+</body>
+</html>
