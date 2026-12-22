@@ -96,6 +96,17 @@
   .tag { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .05em; vertical-align: middle;
          color: #67E8F9; background: rgba(34,211,238,.12); border: 1px solid rgba(34,211,238,.4); }
 
+
+  .gal { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .gal figure { border-radius: 14px; overflow: hidden; background: var(--card); border: 1px solid var(--line); }
+  .gal a { display: block; aspect-ratio: 16/10; overflow: hidden; background: #0D1330; }
+  .gal img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .25s; }
+  .gal a:hover img { transform: scale(1.03); }
+  .gal figcaption { padding: 12px 16px 14px; font-size: 14px; color: var(--muted); }
+  .gal figcaption b { display: block; color: var(--text); font-size: 15px; margin-bottom: 2px; }
+  .gal .tall a { aspect-ratio: auto; }
+  .note { margin-top: 18px; font-size: 13px; color: var(--muted); }
+
   pre { margin-top: 24px; padding: 20px 22px; border-radius: 14px; background: #050814; border: 1px solid var(--line); overflow-x: auto;
         font: 14px/1.7 ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; color: #CFD8FF; }
   pre .c { color: #6F7BAA; }
@@ -112,6 +123,7 @@
     <img src="assets/logo-dark.svg" alt="TCGen-Buddy">
     <nav>
       <a href="#features">Features</a>
+      <a href="#screens">Screenshots</a>
       <a href="#quickstart">Quick start</a>
       <a class="gh" href="https://github.com/barigalasunil/testgen-ai">GitHub</a>
     </nav>
@@ -140,6 +152,28 @@
         <div class="card"><h3>Multi-provider AI</h3><p>Ollama first, with automatic provider and model fallback, per-provider timeouts and health checks.</p></div>
         <div class="card"><h3>Memory Vault and traceability</h3><p>Link cases to Jira stories, score their quality, and reuse past stories, defects and healing events in later prompts.</p></div>
       </div>
+    </section>
+
+    <section id="screens">
+      <h2>See it in action</h2>
+      <p class="sub">Screenshots from a real local run of the app. Click any image to open it full size.</p>
+      <div class="gal">
+      <figure><a href="assets/screens/01-workspace.png" target="_blank" rel="noopener"><img src="assets/screens/01-workspace.png" alt="Test case workspace: Describe a requirement or paste a Jira story, pick a platform and generate." loading="lazy" width="1280" height="800"></a><figcaption><b>Test case workspace</b>Describe a requirement or paste a Jira story, pick a platform and generate.</figcaption></figure>
+      <figure><a href="assets/screens/02-workspace-dark.png" target="_blank" rel="noopener"><img src="assets/screens/02-workspace-dark.png" alt="Dark mode: The same workspace in the dark theme." loading="lazy" width="1280" height="800"></a><figcaption><b>Dark mode</b>The same workspace in the dark theme.</figcaption></figure>
+      <figure><a href="assets/screens/03-automation-hub.png" target="_blank" rel="noopener"><img src="assets/screens/03-automation-hub.png" alt="Automation Hub: Run Smoke, Sanity and Regression suites and open every report from one place." loading="lazy" width="1280" height="800"></a><figcaption><b>Automation Hub</b>Run Smoke, Sanity and Regression suites and open every report from one place.</figcaption></figure>
+      <figure><a href="assets/screens/04-defect-studio.png" target="_blank" rel="noopener"><img src="assets/screens/04-defect-studio.png" alt="Defect Studio: Turn a plain-English bug description into a Jira-ready defect." loading="lazy" width="1280" height="800"></a><figcaption><b>Defect Studio</b>Turn a plain-English bug description into a Jira-ready defect.</figcaption></figure>
+      <figure><a href="assets/screens/05-api-lab.png" target="_blank" rel="noopener"><img src="assets/screens/05-api-lab.png" alt="API Lab: Design, generate and run API tests from Swagger, OpenAPI, cURL or Postman." loading="lazy" width="1280" height="800"></a><figcaption><b>API Lab</b>Design, generate and run API tests from Swagger, OpenAPI, cURL or Postman.</figcaption></figure>
+      <figure><a href="assets/screens/11-api-testing.png" target="_blank" rel="noopener"><img src="assets/screens/11-api-testing.png" alt="API Testing Assistant: Generate RestAssured, Playwright API or Postman tests from a spec." loading="lazy" width="1280" height="800"></a><figcaption><b>API Testing Assistant</b>Generate RestAssured, Playwright API or Postman tests from a spec.</figcaption></figure>
+      <figure><a href="assets/screens/06-memory-vault.png" target="_blank" rel="noopener"><img src="assets/screens/06-memory-vault.png" alt="Memory Vault: Reusable stories, defects and healing events for later prompts." loading="lazy" width="1280" height="800"></a><figcaption><b>Memory Vault</b>Reusable stories, defects and healing events for later prompts.</figcaption></figure>
+      <figure><a href="assets/screens/07-traceability-matrix.png" target="_blank" rel="noopener"><img src="assets/screens/07-traceability-matrix.png" alt="Traceability Matrix: See which Jira stories are covered by which test cases." loading="lazy" width="1280" height="800"></a><figcaption><b>Traceability Matrix</b>See which Jira stories are covered by which test cases.</figcaption></figure>
+      <figure><a href="assets/screens/08-settings.png" target="_blank" rel="noopener"><img src="assets/screens/08-settings.png" alt="Settings: Provider and Jira configuration, saved locally in your browser." loading="lazy" width="1280" height="800"></a><figcaption><b>Settings</b>Provider and Jira configuration, saved locally in your browser.</figcaption></figure>
+      <figure><a href="assets/screens/09-dashboard.png" target="_blank" rel="noopener"><img src="assets/screens/09-dashboard.png" alt="Live run dashboard: Pick a suite and watch the Playwright output stream in." loading="lazy" width="1280" height="800"></a><figcaption><b>Live run dashboard</b>Pick a suite and watch the Playwright output stream in.</figcaption></figure>
+      <figure><a href="assets/screens/10-test-data.png" target="_blank" rel="noopener"><img src="assets/screens/10-test-data.png" alt="Test Data Manager: SauceDemo users, products and CSV data for the sample suites." loading="lazy" width="1280" height="800"></a><figcaption><b>Test Data Manager</b>SauceDemo users, products and CSV data for the sample suites.</figcaption></figure>
+      <figure><a href="assets/screens/12-report-reporting-labs.png" target="_blank" rel="noopener"><img src="assets/screens/12-report-reporting-labs.png" alt="reporting-labs report: Interactive report from a real Smoke run, with a one-click download." loading="lazy" width="1280" height="800"></a><figcaption><b>reporting-labs report</b>Interactive report from a real Smoke run, with a one-click download.</figcaption></figure>
+      <figure><a href="assets/screens/13-report-playwright.png" target="_blank" rel="noopener"><img src="assets/screens/13-report-playwright.png" alt="Playwright HTML report: Standard Playwright report for the same run." loading="lazy" width="1280" height="800"></a><figcaption><b>Playwright HTML report</b>Standard Playwright report for the same run.</figcaption></figure>
+      <figure><a href="assets/screens/14-report-allure.png" target="_blank" rel="noopener"><img src="assets/screens/14-report-allure.png" alt="Allure report: Allure overview: 6 of 6 tests passed." loading="lazy" width="1280" height="800"></a><figcaption><b>Allure report</b>Allure overview: 6 of 6 tests passed.</figcaption></figure>
+      </div>
+      <p class="note">Captured with no AI provider configured, so the workspaces show their empty state. The three report screenshots come from real Playwright runs of the bundled SauceDemo suite.</p>
     </section>
 
     <section id="quickstart">

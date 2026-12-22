@@ -55,6 +55,16 @@ Generation runs through a provider orchestrator that prefers local **Ollama** an
 | 🧠 | **Memory Vault** | A local learning store for Jira stories, generated cases, defects, automation summaries and self-healing events, reused in later prompts. |
 | 📤 | **Export** | Excel, CSV and JSON through SheetJS. |
 
+## 📸 Screenshots
+
+| Test case workspace | Automation Hub |
+| --- | --- |
+| ![Workspace](docs/assets/screens/01-workspace.png) | ![Automation Hub](docs/assets/screens/03-automation-hub.png) |
+| **Defect Studio** | **reporting-labs report** |
+| ![Defect Studio](docs/assets/screens/04-defect-studio.png) | ![reporting-labs report](docs/assets/screens/12-report-reporting-labs.png) |
+
+More on the [project site](https://barigalasunil.github.io/testgen-ai/#screens).
+
 ## 🧭 How it works
 
 ```mermaid
