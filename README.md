@@ -63,7 +63,7 @@ Generation runs through a provider orchestrator that prefers local **Ollama** an
 | **Defect Studio** | **reporting-labs report** |
 | ![Defect Studio](docs/assets/screens/04-defect-studio.png) | ![reporting-labs report](docs/assets/screens/12-report-reporting-labs.png) |
 
-More on the [project site](https://barigalasunil.github.io/testgen-ai/#screens).
+More on the [project site](https://barigalasunil.github.io/tcgenbuddy/#screens).
 
 ## 🧭 How it works
 
